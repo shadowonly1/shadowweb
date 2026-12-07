@@ -1,0 +1,22 @@
+/** Ordre respectant les clés étrangères (restauration dans cet ordre). */
+export const BACKUP_TABLES = [
+  "users",
+  "media",
+  "services",
+  "service_translations",
+  "projects",
+  "project_translations",
+  "project_media",
+  "project_services",
+  "article_categories",
+  "articles",
+  "article_translations",
+  "leads",
+  "lead_attachments",
+  "lead_notes",
+  "lead_events",
+  "testimonials",
+  "page_seo",
+  "settings",
+  "activity_logs",
+] as const;

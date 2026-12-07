@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getDictionary } from "@/i18n";
+import { isLang, localePath } from "@/i18n/config";
+import { buildMetadata, staticAlternates } from "@/server/seo";
+import { getPublicArticles } from "@/server/queries";
+import { PageHero } from "@/components/site/PageHero";
+import { WorldArchives } from "@/components/world/WorldShell";
+import { toArchiveItems } from "@/components/world/archiveItems";
+import { WORLD_TEXT } from "@/components/world/i18n";
+import { DOORS } from "@/components/world/map";
+
+/**
+ * Le Nexus : entrée du monde 3D Shadow. Le HTML ci-dessous est la version classique et accessible
+ * (lue par les moteurs et les lecteurs d'écran) ; la scène 3D s'affiche par-dessus quand elle est disponible.
+ * Non indexé tant que le monde n'est pas validé.
+ */
+export async function generateMetadata({ params }: PageProps<"/[lang]/world">) {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const t = WORLD_TEXT[lang];
+  return buildMetadata({
+    lang,
+    title: t.rooms.nexus,
+    description: lang === "fr" ? "Le monde Shadow en 3D : une salle par rubrique, GHOST 001 au centre." : "The Shadow world in 3D: one room per section, GHOST 001 at its heart.",
+    alternates: staticAlternates("world"),
+    noindex: true,
+  });
+}
+
+export default async function WorldPage({ params }: PageProps<"/[lang]/world">) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const dict = getDictionary(lang);
+  const t = WORLD_TEXT[lang];
+  const articles = await getPublicArticles(lang);
+  return (
+    <>
+      <WorldArchives items={toArchiveItems(lang, dict.insights.label, dict.common.minutesRead, articles)} />
+      <PageHero eyebrow={t.roomsSub.nexus} title={t.rooms.nexus} intro={t.ghostText} watermark="NEXUS" />
+      <section className="pb-28 pt-10">
+        <ul className="mx-auto grid max-w-7xl gap-4 px-5 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
+          {DOORS.map((d) => (
+            <li key={d.key}>
+              <Link href={localePath(lang, d.key)} className="block rounded-2xl border border-white/10 p-6 transition hover:border-gold/50">
+                <span className="eyebrow">{t.doorsSub[d.key]}</span>
+                <span className="mt-2 block font-display text-2xl font-semibold text-ice">{t.doors[d.key]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,25 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+storage/
+public/uploads/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+coverage
+backups/
+
+# Système
+.DS_Store
+
+# Production vidéo (fichiers lourds, hors du site) et projets d'autres clients
+media/
+SHADOW-THE-ORIGIN/
+clients/
+
+# Réglages locaux de Claude (on garde seulement la configuration du serveur de dev)
+.claude/*
+!.claude/launch.json

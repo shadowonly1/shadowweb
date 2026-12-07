@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="OBJECTS" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 401.44 121.88">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3 {
+        fill: #26474e;
+      }
+
+      .cls-4 {
+        fill: #e5c700;
+      }
+
+      .cls-2 {
+        font-size: 52.92px;
+      }
+
+      .cls-2, .cls-3 {
+        font-family: Orbitron-Bold, Orbitron;
+        font-weight: 700;
+      }
+
+      .cls-5 {
+        font-family: Poppins-Medium, Poppins;
+        font-size: 7.4px;
+        font-weight: 500;
+        letter-spacing: .46em;
+      }
+
+      .cls-3 {
+        font-size: 53.21px;
+      }
+    </style>
+  </defs>
+  <path class="cls-4" d="M81.75,31.98H16.48l33.97,63.39h13.48l-27.6-51.5h45.41c10.92,0,19.81,8.89,19.81,19.81s-8.89,19.81-19.81,19.81h-2.6v-33.89h-11.89v45.78h14.49c17.48,0,31.69-14.22,31.69-31.69s-14.22-31.69-31.69-31.69Z"/>
+  <text class="cls-5" transform="translate(132.61 93.69)"><tspan class="cls-4" x="0" y="0">BORN IN THE DARK. </tspan><tspan class="cls-1" x="132.78" y="0">BUILT TO CREATE</tspan><tspan x="244.96" y="0"> </tspan></text>
+  <text class="cls-3" transform="translate(127.58 79.85) scale(.9 1)"><tspan x="0" y="0">S </tspan></text>
+  <polygon class="cls-4" points="230.42 48.84 226.77 56.61 226.41 57.38 221.09 68.73 215.79 80.01 207.99 80.01 213.28 68.74 218.6 57.38 222.51 49.06 225.96 41.7 226.39 41.7 230.42 48.84"/>
+  <polygon class="cls-4" points="248.02 80.01 239.98 80.01 233.61 68.72 241.64 68.71 248.02 80.01"/>
+  <text class="cls-3" transform="translate(165.59 80.01) scale(.9 1)"><tspan x="0" y="0">H</tspan></text>
+  <text class="cls-2" transform="translate(249.53 79.92) scale(.88 1)"><tspan x="0" y="0">D</tspan></text>
+  <text class="cls-2" transform="translate(287.79 79.85) scale(.88 1)"><tspan x="0" y="0">O</tspan></text>
+  <text class="cls-2" transform="translate(326.82 79.85) scale(.88 1)"><tspan x="0" y="0">W</tspan></text>
+</svg>

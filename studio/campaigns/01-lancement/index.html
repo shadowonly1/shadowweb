@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Campagne 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@500;700&family=Poppins:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a creative director's pitch wall — three boards pinned side by side, calm, decisive.
+   IDEA: three light-boxes in a dark studio; each direction is a mood frame with its brief under it.
+   PICTURE: three 9:16 SVG mood frames drawn in the house palette (sweep, prism, city window).
+   COLOUR and TYPE: Shadow house style v1.0, dark in both themes; Orbitron / Space Grotesk / Poppins.
+   LAYOUT: house-style strip, assumptions, three columns of boards, recommendation, choice. */
+:root{color-scheme:dark;--night:#090C0D;--void:#030506;--deep:#142326;--petrol:#26474E;--electric:#2F6F78;--sky:#5FB3BA;--gold:#E5C700;--gold2:#F2D84A;--ice:#F5F7FA;--mist:#A9C4C6;--line:rgb(169 196 198/.16)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ice);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font:600 12px/1 "JetBrains Mono",monospace;color:var(--gold);display:block;margin-bottom:12px}
+.top{background:radial-gradient(50% 80% at 80% 0,rgb(47 111 120/.3),transparent 70%),var(--void);border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(32px,5vw,52px);max-width:18ch}
+.lede{color:var(--mist);max-width:64ch;margin-top:14px}
+.hs{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:28px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:rgb(20 35 38/.5)}
+.hs .dots{display:flex;gap:6px}.hs .dots i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.hs span{font-size:13.5px;color:var(--mist)}.hs b{color:var(--ice);font-weight:500}
+.hs a{color:var(--gold);font-size:13.5px;margin-left:auto}
+.hyp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}
+.hyp div{border-left:2px solid var(--gold);padding:4px 0 4px 14px;font-size:14.5px;color:var(--mist)}
+.hyp b{display:block;color:var(--ice);font:600 15px "Space Grotesk";margin-bottom:2px}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.bd{background:var(--deep);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .5s cubic-bezier(.22,1,.36,1)}
+.bd.rec{border-color:rgb(229 199 0/.55);box-shadow:0 0 0 1px rgb(229 199 0/.2),0 30px 70px -40px rgb(229 199 0/.5)}
+.bd.pick{border-color:var(--gold)}
+.frame{position:relative;aspect-ratio:9/12;background:var(--void)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;top:14px;left:14px;font:600 12px "JetBrains Mono";color:var(--night);background:var(--gold);padding:5px 10px;border-radius:99px}
+.tag.ghost{background:rgb(3 5 6/.7);color:var(--mist);border:1px solid var(--line)}
+.body{padding:22px;display:grid;gap:14px;flex:1;align-content:start}
+.body h2{font-size:clamp(24px,2.6vw,30px)}
+.hook{font:italic 500 21px/1.25 "Cormorant Garamond";color:var(--gold2)}
+.hook small{display:block;font:italic 500 16px "Cormorant Garamond";color:var(--mist);margin-top:2px}
+dl{margin:0;display:grid;gap:10px}
+dt{font:600 13px "Space Grotesk";color:var(--sky)}
+dd{margin:2px 0 0;font-size:14.5px;color:var(--ice)}
+.warn{font-size:13.5px;color:var(--mist);border-top:1px solid var(--line);padding-top:12px}
+.warn b{color:#e7b07a;font-weight:500}
+.choose{all:unset;cursor:pointer;text-align:center;margin:0 22px 22px;padding:12px;border-radius:10px;border:1px solid var(--gold);color:var(--gold);font:600 15px Poppins}
+.choose:hover,.bd.pick .choose{background:var(--gold);color:var(--night)}
+.choose:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.del{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.del div{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:16px}
+.del b{display:block;font:600 16px "Space Grotesk"}.del span{font-size:13.5px;color:var(--mist)}
+.reco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px;align-items:center;border-top:1px solid var(--line)}
+.reco .big{font:900 clamp(64px,10vw,120px)/1 Orbitron;color:var(--gold);text-shadow:0 0 40px rgb(229 199 0/.35)}
+#msg{margin-top:16px;font:13.5px/1.5 "JetBrains Mono";color:var(--mist);min-height:1.5em}
+footer{padding:32px max(5vw,16px);text-align:center;color:var(--mist);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:960px){.boards{grid-template-columns:minmax(0,1fr)}.frame{aspect-ratio:16/10}.reco{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sweep{animation:sw 5s cubic-bezier(.22,1,.36,1) infinite alternate}
+@keyframes sw{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <span class="lab">Campagne 01 · Lancement du studio</span>
+  <h1>Trois directions. Tu en choisis une.</h1>
+  <p class="lede">Aucune image n'est encore générée : ce sont des intentions, dessinées dans la charte validée. Une fois ton choix fait, l'équipe produit la semaine complète.</p>
+  <div class="hs">
+    <div class="dots"><i style="background:#090C0D"></i><i style="background:#26474E"></i><i style="background:#5FB3BA"></i><i style="background:#E5C700"></i><i style="background:#F5F7FA"></i></div>
+    <span><b>Charte v1.0</b> · Orbitron, Space Grotesk, Poppins · un seul accent gold</span>
+    <a href="https://claude.ai/artifact/4SvYshNpZnAp5ZQ4LQ88vc">Voir la charte</a>
+  </div>
+  <div class="hyp">
+    <div><b>Audience supposée</b>Fondateurs, PME et institutions d'Afrique de l'Ouest, plus des clients à l'international.</div>
+    <div><b>Réseaux supposés</b>Instagram, LinkedIn, TikTok, d'après les liens prévus sur le site.</div>
+    <div><b>À éviter</b>Le look « agence générique » : néon, mockups 3D, slogans creux.</div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap boards" id="boards">
+
+  <article class="bd" data-k="A">
+    <div class="frame"><span class="tag ghost">A</span>
+      <svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-label="Écran sombre révélé par un rai de lumière dorée">
+        <defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#E5C700" stop-opacity="0"/><stop offset=".5" stop-color="#F2D84A" stop-opacity=".55"/><stop offset="1" stop-color="#E5C700" stop-opacity="0"/></linearGradient>
+        <clipPath id="ca"><rect x="70" y="140" width="220" height="150" rx="8"/></clipPath></defs>
+        <rect width="360" height="480" fill="#030506"/>
+        <rect x="70" y="140" width="220" height="150" rx="8" fill="#0d1213" stroke="#26474E"/>
+        <g clip-path="url(#ca)"><g class="sweep"><rect x="150" y="120" width="70" height="200" fill="url(#ga)" transform="rotate(14 185 215)"/></g>
+          <rect x="88" y="160" width="90" height="10" rx="3" fill="#26474E"/><rect x="88" y="180" width="140" height="6" rx="3" fill="#142326"/><rect x="88" y="196" width="120" height="6" rx="3" fill="#142326"/><rect x="88" y="220" width="70" height="44" rx="4" fill="#142326"/><rect x="166" y="220" width="70" height="44" rx="4" fill="#142326"/></g>
+        <rect x="160" y="290" width="40" height="22" fill="#0d1213"/><rect x="120" y="312" width="120" height="6" rx="3" fill="#142326"/>
+        <text x="180" y="400" fill="#F5F7FA" font-family="Poppins" font-size="15" text-anchor="middle">Votre idée attend dans <tspan fill="#E5C700">l'ombre</tspan>.</text>
+      </svg></div>
+    <div class="body">
+      <h2>Sortir de l'ombre</h2>
+      <p class="hook">Votre idée attend dans l'ombre.<small>Your idea is waiting in the dark.</small></p>
+      <dl>
+        <dt>Idée</dt><dd>Avant / après : l'idée floue du client, puis le produit livré en pleine lumière.</dd>
+        <dt>Vidéo 15 s</dt><dd>Noir, étincelle, croquis, interface, produit éclairé, logo.</dd>
+        <dt>Objectif</dt><dd>Convertir : pousse vers « Démarrer un projet ».</dd>
+      </dl>
+      <p class="warn"><b>Condition :</b> uniquement des projets réels et autorisés. Le site contient encore des contenus « Démo ».</p>
+    </div>
+    <button class="choose" type="button">Choisir A</button>
+  </article>
+
+  <article class="bd rec" data-k="B">
+    <div class="frame"><span class="tag">B · recommandée</span>
+      <svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-label="Prisme sombre traversé par un faisceau bleu et un faisceau doré">
+        <defs><radialGradient id="gb" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#2F6F78" stop-opacity=".45"/><stop offset="1" stop-color="#030506" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26474E"/><stop offset="1" stop-color="#090C0D"/></linearGradient></defs>
+        <rect width="360" height="480" fill="#030506"/><rect width="360" height="480" fill="url(#gb)"/>
+        <line x1="0" y1="250" x2="150" y2="230" stroke="#F5F7FA" stroke-width="3" opacity=".7"/>
+        <line x1="205" y1="225" x2="360" y2="175" stroke="#5FB3BA" stroke-width="4"/>
+        <line x1="205" y1="240" x2="360" y2="270" stroke="#E5C700" stroke-width="4"/>
+        <polygon points="180,150 245,290 115,290" fill="url(#gp)" stroke="#5FB3BA" stroke-opacity=".5"/>
+        <polygon points="180,150 245,290 195,290" fill="#142326" opacity=".8"/>
+        <text x="180" y="100" fill="#F5F7FA" font-family="Orbitron" font-weight="900" font-size="30" letter-spacing="10" text-anchor="middle">DESIGN</text>
+        <text x="180" y="72" fill="#A9C4C6" font-family="JetBrains Mono" font-size="10" text-anchor="middle">01 — SHADOW</text>
+        <text x="180" y="400" fill="#F5F7FA" font-family="Poppins" font-size="15" text-anchor="middle">Une seule équipe. <tspan fill="#E5C700">Trois lumières</tspan>.</text>
+      </svg></div>
+    <div class="body">
+      <h2>Les trois lumières</h2>
+      <p class="hook">Design. Code. Intelligence. Une seule équipe.<small>One team. Three lights.</small></p>
+      <dl>
+        <dt>Idée</dt><dd>Une série en 3 épisodes, un pilier par épisode. Chaque pilier est une lumière qui traverse un prisme : gold pour DESIGN, Sky pour DEV, les deux mêlées pour AI.</dd>
+        <dt>Vidéo 15 s</dt><dd>Prolonge le film existant : un mot par plan, puis les trois faisceaux convergent sur le logo.</dd>
+        <dt>Objectif</dt><dd>Faire comprendre l'offre complète. Très adapté à LinkedIn.</dd>
+      </dl>
+      <p class="warn"><b>Atout :</b> réutilise l'univers et le son déjà produits. Cohérence maximale, coût le plus bas.</p>
+    </div>
+    <button class="choose" type="button">Choisir B</button>
+  </article>
+
+  <article class="bd" data-k="C">
+    <div class="frame"><span class="tag ghost">C</span>
+      <svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-label="Silhouette de ville nocturne avec une fenêtre allumée">
+        <defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030506"/><stop offset="1" stop-color="#142326"/></linearGradient></defs>
+        <rect width="360" height="480" fill="url(#gc)"/>
+        <g fill="#E5C700" opacity=".55"><circle cx="60" cy="70" r="1.4"/><circle cx="110" cy="50" r="1"/><circle cx="250" cy="60" r="1.6"/><circle cx="300" cy="95" r="1"/><circle cx="200" cy="40" r="1.2"/><circle cx="150" cy="90" r="1"/></g>
+        <path d="M0 330 V250 h40 v-30 h30 v50 h25 v-90 h50 v60 h30 v-40 h45 v80 h30 v-60 h40 v40 h30 v40 h40 V330z" fill="#090C0D"/>
+        <rect x="105" y="200" width="16" height="12" fill="#E5C700"/><rect x="105" y="200" width="16" height="12" fill="#E5C700" opacity=".4" transform="scale(1.6) translate(-40 -76)"/>
+        <rect x="0" y="330" width="360" height="150" fill="#0d1213"/>
+        <path d="M0 345 Q180 330 360 350" stroke="#2F6F78" stroke-opacity=".6" fill="none"/>
+        <path d="M113 206 Q220 120 330 80" stroke="#E5C700" stroke-dasharray="2 6" fill="none" opacity=".8"/>
+        <text x="180" y="410" fill="#F5F7FA" font-family="Poppins" font-size="15" text-anchor="middle">Créé à Dakar. <tspan fill="#E5C700">Livré partout</tspan>.</text>
+      </svg></div>
+    <div class="body">
+      <h2>Forgé à Dakar</h2>
+      <p class="hook">Créé à Dakar. Livré partout.<small>Made in Dakar. Delivered everywhere.</small></p>
+      <dl>
+        <dt>Idée</dt><dd>Montrer le studio lui-même : Dakar la nuit, une fenêtre allumée, des mains au travail, une lumière qui part vers le monde.</dd>
+        <dt>Vidéo 15 s</dt><dd>Ville endormie, une fenêtre s'allume, code et maquettes à l'écran, la lumière s'envole, logo.</dd>
+        <dt>Objectif</dt><dd>Confiance, fierté locale, attirer l'international. Fort sur Instagram et TikTok.</dd>
+      </dl>
+      <p class="warn"><b>Point d'attention :</b> pour l'équipe ou le fondateur, il faut de vraies photos. L'IA n'invente aucun visage.</p>
+    </div>
+    <button class="choose" type="button">Choisir C</button>
+  </article>
+
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="lab">Ce que l'équipe livre pour la direction choisie</span>
+  <div class="del">
+    <div><b>3 visuels × 3 formats</b><span>1:1, 9:16, 16:9 · @image_maker</span></div>
+    <div><b>Pub 15 s + coupe 6 s</b><span>Logo dans la dernière seconde · @motion_designer</span></div>
+    <div><b>Une nappe sonore</b><span>Famille « Shadow Story », −14 LUFS · @sound_designer</span></div>
+    <div><b>Légendes FR / EN + planning</b><span>Par réseau, horaires inclus · @social_manager</span></div>
+  </div>
+</div></section>
+
+<section class="band reco"><div class="wrap" style="display:contents">
+  <div class="big">B</div>
+  <div>
+    <span class="lab">Recommandation du directeur de création</span>
+    <h2 style="font-size:clamp(26px,3.4vw,38px)">Lancer avec « Les trois lumières », puis enchaîner sur A.</h2>
+    <p class="lede">B prolonge le film déjà produit, explique toute l'offre et ne demande aucune donnée qu'on n'a pas. A arrive dès que 2 ou 3 projets réels peuvent être montrés.</p>
+    <p id="msg" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<footer>Shadow Design · Campagne 01 · 4 décembre 2026 · aucun visuel généré avant ton accord</footer>
+
+<script>{
+const boards=document.getElementById('boards'),msg=document.getElementById('msg');
+boards.addEventListener('click',async e=>{const b=e.target.closest('.choose');if(!b)return;const card=b.closest('.bd');
+for(const c of boards.querySelectorAll('.bd'))c.classList.toggle('pick',c===card);
+const t=`Je choisis la direction ${card.dataset.k}`;
+try{await navigator.clipboard.writeText(t);msg.textContent=`« ${t} » copié — colle-le dans le chat.`}catch{msg.textContent=`Écris dans le chat : « ${t} ».`}});
+}</script>
+</body>
+</html>

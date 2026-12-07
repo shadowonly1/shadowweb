@@ -1,0 +1,15 @@
+# PostgreSQL local pour le développement : docker compose up -d
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shadow
+      POSTGRES_PASSWORD: shadow
+      POSTGRES_DB: shadow
+    ports:
+      - "5432:5432"
+    volumes:
+      - shadow-db:/var/lib/postgresql/data
+volumes:
+  shadow-db:

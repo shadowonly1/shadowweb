@@ -1,0 +1,705 @@
+/* ───────────── GHOST 001 — expérience d'accueil ─────────────
+   Scènes épinglées pilotées par --p (0 → 1). Noir profond, jaune Shadow en accent unique. */
+
+.gh {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: clamp(1.25rem, 3.125vw, 3.5rem);
+  position: relative;
+  background: #050607;
+  color: var(--color-ice);
+}
+
+.gh-scene { --p: 1; --step: 0; position: relative; }
+html.js .gh-scene { --p: 0; }
+.gh-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ── Médias ── */
+.gh-video,
+.gh-mask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.gh-video { object-fit: cover; background: #050607; }
+.gh-video-top { object-position: 50% 0%; }
+
+/* Voiles : le noir mange les bords, le texte reste lisible */
+.gh-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #050607 0%, transparent 18%, transparent 62%, #050607 100%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgb(5 6 7 / 0.8) 100%);
+}
+.gh-shade-low {
+  background:
+    linear-gradient(to bottom, #050607 0%, transparent 20%, transparent 45%, rgb(5 6 7 / 0.92) 100%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgb(5 6 7 / 0.8) 100%);
+}
+.gh-shade-side {
+  background:
+    linear-gradient(to right, rgb(5 6 7 / 0.9) 0%, transparent 38%, transparent 62%, rgb(5 6 7 / 0.9) 100%),
+    linear-gradient(to bottom, #050607 0%, transparent 15%, transparent 80%, #050607 100%);
+}
+
+/* ── Typographie ── */
+.gh-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-family: var(--font-mono);
+  font-size: clamp(0.64rem, 0.78vw, 0.78rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+.gh-label::before {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 99px;
+  background: var(--color-gold);
+  box-shadow: 0 0 12px rgb(229 199 0 / 0.7);
+}
+.gh .gh-mega {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  font-size: clamp(2.2rem, 10.2vw, 13rem);
+  line-height: 0.86;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gh-num { color: var(--color-gold); text-shadow: 0 0 60px rgb(229 199 0 / 0.45); }
+.gh-role {
+  margin-top: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 1vw, 0.95rem);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--color-ice);
+}
+.gh .gh-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4.2vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.gh-lead {
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--color-mist);
+  text-wrap: pretty;
+}
+
+/* Apparition d'un élément sur une fenêtre [--a, --b] de la progression */
+.gh-in {
+  opacity: clamp(0, (var(--p) - var(--a, 0)) / (var(--b, 1) - var(--a, 0)), 1);
+}
+
+/* ── 01 · L'éveil ── */
+.gh-awaken-label {
+  position: absolute;
+  top: calc(var(--pad) + 4.5rem);
+  left: var(--pad);
+  opacity: clamp(0, 1 - var(--p) * 3, 1);
+}
+.gh-awaken-title {
+  position: absolute;
+  inset-inline: var(--pad);
+  bottom: 9vh;
+  text-align: center;
+}
+.gh-awaken-title .gh-mega {
+  opacity: clamp(0, (var(--p) - 0.32) * 4, 1);
+  letter-spacing: calc(0.02em + (1 - clamp(0, (var(--p) - 0.32) * 2.2, 1)) * 0.22em);
+  transform: translateY(calc((1 - clamp(0, (var(--p) - 0.32) * 3, 1)) * 6vh));
+}
+.gh-awaken-title .gh-role { opacity: clamp(0, (var(--p) - 0.52) * 5, 1); }
+.gh-awaken-body {
+  max-width: 34rem;
+  margin: 1.4rem auto 0;
+  opacity: clamp(0, (var(--p) - 0.66) * 5, 1);
+}
+.gh-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2vh;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+  white-space: nowrap;
+  opacity: clamp(0, 1 - var(--p) * 8, 1);
+}
+.gh-scroll-line {
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold));
+  animation: gh-pulse 2.4s var(--ease) infinite;
+}
+@keyframes gh-pulse {
+  0%, 100% { transform: scaleX(0.3); transform-origin: left; opacity: 0.4; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+/* ── 02 · Le masque ── */
+.gh-mask { overflow: hidden; }
+.gh-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  transform-origin: 50% 47%;
+  transform: scale(calc(2.3 - var(--p) * 1.25));
+  filter: brightness(calc(0.55 + var(--p) * 0.45));
+}
+.gh-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--p) * 110% - 5%);
+  height: 18vh;
+  background: linear-gradient(to bottom, transparent, rgb(229 199 0 / 0.12) 50%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.gh-mask-copy {
+  position: absolute;
+  left: var(--pad);
+  top: 50%;
+  translate: 0 -50%;
+}
+.gh-lines {
+  margin-top: 1.6rem;
+  display: grid;
+  font-family: var(--font-brand);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 5.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.gh-lines span,
+.gh-specs li {
+  opacity: 0.12;
+  transform: translateX(-1.2rem);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), color 0.8s var(--ease);
+}
+.gh-specs {
+  position: absolute;
+  right: var(--pad);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 1.6rem;
+  text-align: right;
+}
+.gh-specs li { transform: translateX(1.2rem); display: grid; gap: 0.3rem; }
+.gh-spec-name { font-family: var(--font-display); font-size: clamp(1.05rem, 1.5vw, 1.5rem); font-weight: 600; }
+.gh-spec-detail { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-mist); }
+/* Étape courante et précédentes allumées */
+[data-step="0"] [data-step-index="0"],
+[data-step="1"] :is([data-step-index="0"], [data-step-index="1"]),
+[data-step="2"] [data-step-index] {
+  opacity: 1;
+  transform: none;
+}
+[data-step="0"] .gh-lines [data-step-index="0"],
+[data-step="1"] .gh-lines [data-step-index="1"],
+[data-step="2"] .gh-lines [data-step-index="2"] {
+  color: var(--color-gold);
+}
+
+/* ── 03 · Le récit ── */
+.gh-caption {
+  position: absolute;
+  left: var(--pad);
+  bottom: 9vh;
+  max-width: min(46rem, 88vw);
+  display: grid;
+  gap: 1.2rem;
+  opacity: clamp(0, var(--p) * 4, 1);
+  transform: translateY(calc((1 - clamp(0, var(--p) * 3, 1)) * 4vh));
+}
+.gh-caption-right { left: auto; right: var(--pad); text-align: right; justify-items: end; }
+
+/* ── 04 · Le protecteur ── */
+.gh-protector-label { position: absolute; top: calc(var(--pad) + 4.5rem); left: var(--pad); }
+.gh-track {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: flex;
+  gap: 8vw;
+  padding-inline: 50vw 12vw;
+  translate: calc(var(--p) * var(--shift, 0) * -1px) -50%;
+  white-space: nowrap;
+}
+.gh-giant {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  font-size: clamp(5rem, 17vw, 19rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(245 247 250 / 0.45);
+  transition: color 0.8s var(--ease), -webkit-text-stroke-color 0.8s var(--ease);
+}
+[data-step="0"] .gh-giant[data-step-index="0"],
+[data-step="1"] .gh-giant[data-step-index="1"],
+[data-step="2"] .gh-giant[data-step-index="2"] {
+  color: rgb(245 247 250 / 0.92);
+  -webkit-text-stroke-color: transparent;
+}
+[data-step="2"] .gh-giant[data-step-index="2"] { color: var(--color-gold); }
+.gh-protector-body {
+  position: absolute;
+  left: var(--pad);
+  bottom: 8vh;
+  max-width: 30rem;
+}
+
+/* ── 05 · Collections ── */
+.gh-collections {
+  position: relative;
+  padding: clamp(6rem, 14vh, 11rem) var(--pad);
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(229 199 0 / 0.08), transparent 70%),
+    #050607;
+}
+.gh-collections-inner { max-width: 80rem; margin-inline: auto; }
+.gh-cards {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.gh-card {
+  position: relative;
+  padding: clamp(1.8rem, 3vw, 3rem);
+  border: 1px solid rgb(245 247 250 / 0.1);
+  border-radius: 1.6rem;
+  background: linear-gradient(160deg, rgb(20 35 38 / 0.55), rgb(9 12 13 / 0.9));
+  overflow: hidden;
+  transition: border-color 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.gh-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(229 199 0 / 0.1) 50%, transparent 65%);
+  translate: -100% 0;
+  transition: translate 1.1s var(--ease);
+  pointer-events: none;
+}
+.gh-card:hover { border-color: rgb(229 199 0 / 0.45); transform: translateY(-4px); }
+.gh-card:hover::after { translate: 100% 0; }
+.gh-card-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(245 247 250 / 0.07);
+  font-size: 1.05rem;
+}
+.gh-pill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgb(229 199 0 / 0.5);
+  border-radius: 99px;
+  color: var(--color-gold);
+}
+
+/* ── Finale : fondu au noir, logo officiel, balayage de lumière ── */
+.gh-black {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #050607;
+  opacity: clamp(0, (var(--p) - 0.55) * 8, 1);
+}
+.gh-final {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2.2rem;
+  padding-inline: var(--pad);
+  text-align: center;
+}
+.gh-logo {
+  position: relative;
+  width: min(44rem, 80vw);
+  opacity: clamp(0, (var(--p) - 0.64) * 7, 1);
+  transform: scale(calc(1.04 - clamp(0, (var(--p) - 0.64) * 3, 1) * 0.04));
+}
+/* Balayage : une copie du logo officiel, éclaircie, visible seulement dans une bande qui traverse.
+   La lumière reste donc dans la silhouette exacte du logo. */
+.gh-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: brightness(1.7) drop-shadow(0 0 18px rgb(229 199 0 / 0.55));
+  -webkit-mask-image: linear-gradient(105deg, transparent 40%, #000 50%, transparent 60%);
+  mask-image: linear-gradient(105deg, transparent 40%, #000 50%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: calc(100% - clamp(0, (var(--p) - 0.72) * 5, 1) * 100%) 0;
+  mask-position: calc(100% - clamp(0, (var(--p) - 0.72) * 5, 1) * 100%) 0;
+}
+.gh-signature {
+  font-family: var(--font-mono);
+  font-size: clamp(0.66rem, 1vw, 0.9rem);
+  letter-spacing: 0.42em;
+  color: var(--color-ice);
+  opacity: clamp(0, (var(--p) - 0.8) * 8, 1);
+}
+.gh-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  opacity: clamp(0, (var(--p) - 0.88) * 10, 1);
+  pointer-events: none;
+}
+.gh-scene[data-late] .gh-ctas { pointer-events: auto; }
+
+/* ── Mobile ── */
+@media (max-width: 767px) {
+  .gh-awaken-title { bottom: 14vh; }
+  .gh-scroll { bottom: 9vh; }
+  .gh-subtitle { bottom: 5.2rem; }
+  .gh-mask-copy { top: auto; bottom: 22vh; translate: none; }
+  .gh-specs { top: auto; bottom: 6vh; left: var(--pad); right: var(--pad); translate: none; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; text-align: left; }
+  .gh-spec-name { font-size: 0.95rem; }
+  .gh-spec-detail { font-size: 0.58rem; letter-spacing: 0.14em; }
+  .gh-shade-side {
+    background: linear-gradient(to bottom, #050607 0%, transparent 20%, transparent 40%, rgb(5 6 7 / 0.94) 100%);
+  }
+  .gh-caption, .gh-caption-right { left: var(--pad); right: var(--pad); text-align: left; justify-items: start; }
+  .gh-role { letter-spacing: 0.3em; }
+  .gh-signature { font-size: 0.6rem; letter-spacing: 0.22em; white-space: nowrap; }
+}
+
+/* ── Mouvement réduit : pas d'épinglage, images fixes, tout est lisible ── */
+@media (prefers-reduced-motion: reduce) {
+  .gh-scene { height: auto !important; --p: 1 !important; }
+  .gh-sticky { position: relative; height: 100svh; }
+  .gh-lines span, .gh-specs li { opacity: 1; transform: none; transition: none; }
+  .gh-scroll { display: none; }
+  .gh-mask img { transform: none; }
+  .gh-track { position: absolute; translate: 0 -50%; padding-inline: var(--pad); flex-wrap: wrap; white-space: normal; gap: 2vw; }
+  .gh-giant { font-size: clamp(2.6rem, 9vw, 8rem); }
+  .gh-scene[data-scene="finale"] .gh-video { display: none; }
+  .gh-black { opacity: 1; }
+  .gh-ctas { pointer-events: auto; }
+}
+
+/* Écran vertical : le plan de la révélation reste en bandeau 3:2 (format cinéma) au lieu d'être recadré,
+   pour ne pas grossir le personnage ni le marquage de sa tenue. */
+@media (orientation: portrait) {
+  .gh-video-band { object-fit: contain; }
+}
+
+/* ── Son : bouton et sous-titres (rendus dans <body>) ── */
+.gh-sound-layer { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.gh-sound {
+  position: fixed;
+  right: clamp(1rem, 2.4vw, 2rem);
+  bottom: clamp(1rem, 2.4vw, 2rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem 0.7rem 0.85rem;
+  border: 1px solid rgb(245 247 250 / 0.16);
+  border-radius: 99px;
+  background: rgb(5 6 7 / 0.6);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ice);
+  transition: border-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+.gh-sound:hover, .gh-sound[aria-pressed="true"] { border-color: rgb(229 199 0 / 0.6); }
+.gh-sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.gh-sound-bars i { width: 2px; height: 3px; background: var(--color-gold); border-radius: 1px; }
+.gh-sound[aria-pressed="true"] .gh-sound-bars i { animation: gh-eq 1s ease-in-out infinite; }
+.gh-sound-bars i:nth-child(2) { animation-delay: -0.3s !important; }
+.gh-sound-bars i:nth-child(3) { animation-delay: -0.6s !important; }
+.gh-sound-bars i:nth-child(4) { animation-delay: -0.15s !important; }
+@keyframes gh-eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+
+.gh-subtitle {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(4.5rem, 9vh, 6rem);
+  z-index: 60;
+  translate: -50% 0.6rem;
+  width: min(44rem, 88vw);
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  line-height: 1.4;
+  color: var(--color-ice);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease), translate 0.6s var(--ease);
+}
+.gh-subtitle[data-show] { opacity: 1; translate: -50% 0; }
+
+/* ── Collections : planches officielles ── */
+.gh-sheets {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+.gh-sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  border: 1px solid rgb(245 247 250 / 0.1);
+  background: #090c0d;
+}
+.gh-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
+  filter: brightness(0.88);
+}
+.gh-sheet:hover img { transform: scale(1.035); filter: brightness(1); }
+.gh-sheet figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 99px;
+  background: rgb(5 6 7 / 0.75);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-sound-bars i { animation: none !important; }
+  .gh-sheet img { transition: none; }
+}
+
+/* ───────────── Hero : le film, lu une fois ───────────── */
+.gh-film {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #050607;
+  isolation: isolate;
+}
+.gh-film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+/* Écran en portrait : à la fin, le carton logo est montré en entier (pas de recadrage) */
+@media (max-aspect-ratio: 1/1) {
+  .gh-film[data-state="ended"] { background: #000; }
+  .gh-film[data-state="ended"] .gh-film-video { object-fit: contain; object-position: 50% 40%; }
+}
+.gh-film-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(5 6 7 / 0.55) 0%, transparent 22%, transparent 70%, rgb(5 6 7 / 0.75) 100%);
+  transition: background 1.2s var(--ease);
+}
+.gh-film[data-state="ended"] .gh-film-shade {
+  background: linear-gradient(to bottom, rgb(5 6 7 / 0.55) 0%, transparent 25%, transparent 55%, rgb(5 6 7 / 0.9) 100%);
+}
+.gh-film-ui {
+  position: absolute;
+  right: clamp(1rem, 2.4vw, 2rem);
+  bottom: clamp(1rem, 2.4vw, 2rem);
+  display: flex;
+  gap: 0.6rem;
+}
+.gh-film-btn,
+.gh-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.05rem;
+  border: 1px solid rgb(245 247 250 / 0.18);
+  border-radius: 99px;
+  background: rgb(5 6 7 / 0.55);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ice);
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.gh-film-btn:hover, .gh-replay:hover { border-color: rgb(229 199 0 / 0.7); }
+.gh-film-btn[aria-pressed="true"] { border-color: rgb(229 199 0 / 0.6); }
+.gh-sound-bars[data-on] i { animation: gh-eq 1s ease-in-out infinite; }
+.gh-replay { padding: 0.95rem 1.4rem; font-size: 0.72rem; border-color: rgb(229 199 0 / 0.55); }
+.gh-replay:hover { background: rgb(229 199 0 / 0.12); transform: translateY(-2px); }
+.gh-replay-icon { display: grid; place-items: center; color: var(--color-gold); transition: transform 0.8s var(--ease); }
+.gh-replay:hover .gh-replay-icon { transform: rotate(-300deg); }
+
+.gh-film-end {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(1.6rem, 6vh, 4rem);
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  opacity: 0;
+  translate: 0 1rem;
+  pointer-events: none;
+  transition: opacity 1s var(--ease) 0.4s, translate 1s var(--ease) 0.4s;
+}
+.gh-film[data-state="ended"] .gh-film-end { opacity: 1; translate: 0 0; pointer-events: auto; }
+.gh-film-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+.gh-film-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-gold);
+  transform-origin: left;
+  opacity: 0.8;
+  transition: transform 0.25s linear, opacity 0.6s;
+}
+.gh-film[data-state="ended"] .gh-film-progress { opacity: 0; }
+/* Le bouton son de l'expérience se cache tant que le film est à l'écran */
+html[data-film-visible] .gh-sound { opacity: 0; pointer-events: none; }
+.gh-sound { transition: opacity 0.5s, border-color 0.4s; }
+
+/* ───────────── Footer : GHOST veille ───────────── */
+.gh-foot {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --px: 0;
+  --py: 0;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  min-height: min(80vh, 46rem);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid rgb(245 247 250 / 0.08);
+  background: #050607;
+}
+.gh-foot-media {
+  position: absolute;
+  inset: -6%;
+  z-index: -2;
+  transform: translate(calc(var(--px) * -3%), calc(var(--py) * -3%)) scale(1.04);
+}
+.gh-foot-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  opacity: 0;
+  filter: brightness(0.75) contrast(1.08);
+  transition: opacity 2.4s var(--ease), filter 2.4s var(--ease);
+}
+.gh-foot[data-in] .gh-foot-media video { opacity: 1; animation: gh-breathe 7s ease-in-out infinite; }
+@keyframes gh-breathe {
+  0%, 100% { filter: brightness(0.7) contrast(1.08); }
+  50% { filter: brightness(0.95) contrast(1.12); }
+}
+.gh-foot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, #050607 0%, transparent 25%, transparent 45%, rgb(5 6 7 / 0.96) 100%),
+    radial-gradient(90% 70% at 50% 40%, transparent 40%, rgb(5 6 7 / 0.85) 100%);
+}
+.gh-foot-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(22rem 22rem at var(--mx) var(--my), rgb(229 199 0 / 0.14), transparent 70%);
+  mix-blend-mode: screen;
+}
+.gh-foot-copy {
+  position: relative;
+  max-width: 80rem;
+  width: 100%;
+  margin-inline: auto;
+  padding: 8rem clamp(1.25rem, 3.125vw, 3.5rem) clamp(3rem, 8vh, 5rem);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.4rem;
+}
+.gh-foot .gh-label { justify-content: center; }
+.gh-foot-title {
+  display: grid;
+  font-family: var(--font-brand) !important;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 6.4vw, 6.6rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase;
+}
+.gh-foot-title span {
+  opacity: 0;
+  translate: 0 0.5em;
+  filter: blur(8px);
+  transition: opacity 1.4s var(--ease), translate 1.4s var(--ease), filter 1.4s var(--ease);
+  transition-delay: calc(0.35s + var(--i) * 0.35s);
+}
+.gh-foot-title span + span { color: var(--color-gold); text-shadow: 0 0 50px rgb(229 199 0 / 0.35); }
+.gh-foot[data-in] .gh-foot-title span { opacity: 1; translate: 0 0; filter: none; }
+.gh-foot-body { max-width: 34rem; color: var(--color-mist); font-size: clamp(1rem, 1.2vw, 1.15rem); }
+.gh-foot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 0.6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-foot-media { transform: none; }
+  .gh-foot-media video { opacity: 1; animation: none; }
+  .gh-foot-title span { opacity: 1; translate: none; filter: none; transition: none; }
+  .gh-film-end { opacity: 1; translate: none; pointer-events: auto; }
+}

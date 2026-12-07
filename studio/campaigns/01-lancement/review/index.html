@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow Lumières Revue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@500;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a review wall in a dark screening room — the work first, the checks beside it.
+   IDEA: a contact sheet / dailies board: each piece pinned next to the house style it must obey.
+   PICTURE: the 15 s ad playing large in its three formats, then the stories and the stills.
+   COLOUR and TYPE: Shadow house style v1.0, dark in both themes.
+   LAYOUT: header + house-style strip, ads, stories, stills by episode, checklist vs charter, plan, approval. */
+:root{color-scheme:dark;--night:#090C0D;--void:#030506;--deep:#142326;--petrol:#26474E;--sky:#5FB3BA;--gold:#E5C700;--gold2:#F2D84A;--ice:#F5F7FA;--mist:#A9C4C6;--line:rgb(169 196 198/.16)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ice);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:18px}
+p{margin:0}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font:600 12px/1 "JetBrains Mono",monospace;color:var(--gold);display:block;margin-bottom:12px}
+.lede{color:var(--mist);max-width:66ch;margin-top:12px}
+header{background:radial-gradient(50% 90% at 85% 0,rgb(47 111 120/.3),transparent 70%),var(--void);border-top:0}
+header h1{font-size:clamp(32px,5vw,52px);max-width:20ch}
+.hs{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:rgb(20 35 38/.5)}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.hs span{font-size:13.5px;color:var(--mist)}.hs b{color:var(--ice);font-weight:500}
+.hs a{color:var(--gold);font-size:13.5px;margin-left:auto}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats div{padding:10px 16px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--mist)}
+.stats b{display:block;font:700 22px "Space Grotesk";color:var(--ice)}
+.ads{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:18px;margin-top:28px;align-items:start}
+.stack2{display:grid;gap:18px}
+figure{margin:0}
+video,.img{display:block;width:100%;height:auto;border-radius:10px;background:var(--void);border:1px solid var(--line)}
+figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--mist);margin-top:8px}
+figcaption b{color:var(--ice);font-weight:500}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tabs button{all:unset;cursor:pointer;padding:9px 18px;border-radius:99px;border:1px solid var(--line);font:600 14px Poppins;color:var(--mist);min-height:20px}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.stills{display:grid;grid-template-columns:minmax(0,.56fr) minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}
+.check{display:grid;gap:0;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 7em;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start;font-size:15px}
+.row .r{color:var(--mist)}
+.ok,.nb{font:600 12.5px "JetBrains Mono";text-align:right;white-space:nowrap}
+.ok{color:var(--sky)}.nb{color:#e7b07a}
+.plan{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px}
+.plan th{font:600 13px "Space Grotesk";text-align:left;color:var(--mist);padding:10px 12px;border-bottom:1px solid var(--line)}
+.plan td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan td:nth-child(2){white-space:nowrap;font-family:"JetBrains Mono";font-size:13.5px}
+.plan code{font:13px "JetBrains Mono";color:var(--gold2)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{color:var(--mist);font-size:14.5px;margin-top:8px}
+footer{padding:30px max(5vw,16px);text-align:center;color:var(--mist);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:820px){.ads,.stills{grid-template-columns:minmax(0,1fr)}.stories{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 6em}.row .r{grid-column:1/-1;grid-row:2}
+.plan thead{display:none}.plan tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.plan td{border:0;padding:2px 0;white-space:normal!important}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <span class="lab">Campagne 01 · Direction B · « Les trois lumières »</span>
+  <h1>La semaine est prête. Rien n'est publié.</h1>
+  <p class="lede">Tout est dessiné en code dans la charte validée : prisme, faisceaux, particules. Aucune image IA, aucun crédit dépensé. Les vidéos ci-dessous sont des aperçus allégés ; les fichiers en pleine qualité sont dans <code>media/social/out/lumieres/</code>.</p>
+  <div class="hs">
+    <div class="dots"><i style="background:#090C0D"></i><i style="background:#26474E"></i><i style="background:#5FB3BA"></i><i style="background:#E5C700"></i><i style="background:#F5F7FA"></i></div>
+    <span><b>Charte v1.0</b> · Orbitron + Poppins · un seul accent gold · logo dans la dernière seconde</span>
+    <a href="https://claude.ai/artifact/4SvYshNpZnAp5ZQ4LQ88vc">Voir la charte</a>
+  </div>
+  <div class="stats">
+    <div><b>9</b>visuels (3 × 3 formats)</div>
+    <div><b>3</b>pubs 15 s</div>
+    <div><b>3</b>stories 6 s</div>
+    <div><b>−14 LUFS</b>mix mesuré</div>
+    <div><b>0</b>crédit dépensé</div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <span class="lab">@motion_designer · @sound_designer</span>
+  <h2>Pub feed, 15 secondes, trois formats.</h2>
+  <div class="ads">
+    <figure><video src="v/ad15_V.mp4" poster="v/ad15_V.jpg" controls playsinline preload="metadata"></video>
+      <figcaption><b>9:16</b><span>Reels, TikTok · 1080×1920</span></figcaption></figure>
+    <div class="stack2">
+      <figure><video src="v/ad15_H.mp4" poster="v/ad15_H.jpg" controls playsinline preload="metadata"></video>
+        <figcaption><b>16:9</b><span>LinkedIn, site · 1920×1080</span></figcaption></figure>
+      <figure style="max-width:420px"><video src="v/ad15_S.mp4" poster="v/ad15_S.jpg" controls playsinline preload="metadata"></video>
+        <figcaption><b>1:1</b><span>Instagram feed · 1080×1080</span></figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="lab">Stories · 6 secondes</span>
+  <h2>Un épisode par jour, du mardi au jeudi.</h2>
+  <div class="stories">
+    <figure><video src="v/ad6_design_V.mp4" poster="v/ad6_design_V.jpg" controls playsinline preload="metadata"></video><figcaption><b>01 DESIGN</b><span>mardi</span></figcaption></figure>
+    <figure><video src="v/ad6_dev_V.mp4" poster="v/ad6_dev_V.jpg" controls playsinline preload="metadata"></video><figcaption><b>02 DEV</b><span>mercredi</span></figcaption></figure>
+    <figure><video src="v/ad6_ai_V.mp4" poster="v/ad6_ai_V.jpg" controls playsinline preload="metadata"></video><figcaption><b>03 AI</b><span>jeudi</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="lab">@image_maker · visuels fixes</span>
+  <h2>Chaque épisode en carré, vertical et horizontal.</h2>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-ep="design">01 DESIGN</button>
+    <button role="tab" aria-selected="false" data-ep="dev">02 DEV</button>
+    <button role="tab" aria-selected="false" data-ep="ai">03 AI</button>
+  </div>
+  <div class="stills">
+    <figure><img class="img" id="sV" src="i/design_V.jpg" alt="Visuel vertical"><figcaption><b>9:16</b><span>story</span></figcaption></figure>
+    <div class="stack2">
+      <figure><img class="img" id="sH" src="i/design_H.jpg" alt="Visuel horizontal"><figcaption><b>16:9</b><span>LinkedIn</span></figcaption></figure>
+      <figure style="max-width:420px"><img class="img" id="sS" src="i/design_S.jpg" alt="Visuel carré"><figcaption><b>1:1</b><span>post Instagram</span></figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="lab">Contrôle contre la charte</span>
+  <h2>Ce qui est conforme, et ce qu'il faut vérifier.</h2>
+  <div class="check">
+    <div class="row"><span>Palette</span><span class="r">Night, Petrol, Sky ; Gold seulement sur le faisceau, le mot-clé et le logo.</span><span class="ok">conforme</span></div>
+    <div class="row"><span>Typographies</span><span class="r">Orbitron (mots et labels), Poppins (texte). Deux polices par visuel.</span><span class="ok">conforme</span></div>
+    <div class="row"><span>Logo</span><span class="r">Fichier officiel, non modifié ; vidéo : logo à 14 s sur 15 et à 5 s sur 6, avec la signature.</span><span class="ok">conforme</span></div>
+    <div class="row"><span>Textes</span><span class="r">Phrases reprises du site et du film. Aucun chiffre, client ou avis inventé.</span><span class="ok">conforme</span></div>
+    <div class="row"><span>Son</span><span class="r">Même famille que « Shadow Story ». Impacts calés à 0 image des coupes, −14 LUFS, crête ≤ −2 dBTP.</span><span class="ok">mesuré</span></div>
+    <div class="row"><span>Contrôle de décalage</span><span class="r">L'outil signale 80 à 160 ms : fausse alerte due à la pulsation de la musique. Mesure sur fichier entier : 0 échantillon.</span><span class="nb">à écouter</span></div>
+    <div class="row"><span>Format 9:16</span><span class="r">Le texte reste dans la zone sûre (haut 200 px, bas 300 px).</span><span class="ok">conforme</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="lab">@social_manager · planning proposé</span>
+  <h2>Cinq jours, trois réseaux.</h2>
+  <p class="lede">Horaires de départ en heure de Dakar, à ajuster avec tes statistiques. Légendes FR/EN complètes dans <code>studio/campaigns/01-lancement/SOCIAL-PLAN.md</code>.</p>
+  <table class="plan"><thead><tr><th>Jour</th><th>Heure</th><th>Réseau</th><th>Pièce</th></tr></thead><tbody id="plan"></tbody></table>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <span class="lab">Avant toute publication</span>
+  <h2>Écoute, corrige, puis donne le feu vert.</h2>
+  <div class="next">
+    <div class="card"><h3>1 · Écouter 5 passages</h3><p>0:00.3 bip, 0:02 impact DESIGN, 0:05 / 0:08 / 0:11 coupes, 0:14 logo, et l'impact à 0:01 de chaque story. Détail dans <code>LISTEN.md</code>.</p></div>
+    <div class="card"><h3>2 · Me dire ce qui change</h3><p>Chaque correction devient une leçon pour le bon rôle, dans <code>studio/lessons/</code>, et ne se répète plus.</p></div>
+    <div class="card"><h3>3 · Publier toi-même</h3><p>Je ne publie rien. Les comptes ne sont pas connectés ici : tu postes avec les fichiers et les légendes prêtes.</p></div>
+  </div>
+</div></section>
+
+<footer>Shadow Design · Campagne 01 · 4 décembre 2026 · visuels dessinés en code, sons CC0 crédités dans CREDITS.md</footer>
+
+<script>{
+const P=[["Lun","09:00","LinkedIn","Pub 15 s · 16:9"],["Lun","19:00","Instagram reel + TikTok","Pub 15 s · 9:16"],["Mar","12:30","LinkedIn","Visuel DESIGN · 16:9"],["Mar","19:00","Instagram","Post DESIGN · 1:1 + story 6 s"],["Mer","12:30","LinkedIn","Visuel DEV · 16:9"],["Mer","19:00","Instagram","Post DEV · 1:1 + story 6 s"],["Jeu","12:30","LinkedIn","Visuel AI · 16:9"],["Jeu","19:00","Instagram","Post AI · 1:1 + story 6 s"],["Ven","18:00","Instagram","Carrousel : 3 visuels + pub 1:1"]];
+const tb=document.getElementById('plan');
+for(const r of P){const tr=document.createElement('tr');for(const c of r){const td=document.createElement('td');td.textContent=c;tr.appendChild(td)}tb.appendChild(tr)}
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ep=b.dataset.ep;
+for(const x of tabs.children)x.setAttribute('aria-selected',x===b?'true':'false');
+for(const k of['V','H','S'])document.getElementById('s'+k).src=`i/${ep}_${k}.jpg`;});
+}</script>
+</body>
+</html>

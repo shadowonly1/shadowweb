@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="OBJECTS" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 401.44 121.88">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #26474e;
+      }
+
+      .cls-2 {
+        fill: #e5c700;
+      }
+
+      .cls-3 {
+        font-size: 52.92px;
+      }
+
+      .cls-3, .cls-4, .cls-5 {
+        fill: #fff;
+      }
+
+      .cls-3, .cls-5 {
+        font-family: Orbitron-Bold, Orbitron;
+        font-weight: 700;
+      }
+
+      .cls-5 {
+        font-size: 53.21px;
+      }
+
+      .cls-6 {
+        font-family: Poppins-Medium, Poppins;
+        font-size: 7.4px;
+        font-weight: 500;
+        letter-spacing: .46em;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" width="401.44" height="121.88"/>
+  <g>
+    <path class="cls-2" d="M85.48,25.21H20.21l33.97,63.39h13.48l-27.6-51.5h45.41c10.92,0,19.81,8.89,19.81,19.81s-8.89,19.81-19.81,19.81h-2.6v-33.89h-11.89v45.78h14.49c17.48,0,31.69-14.22,31.69-31.69s-14.22-31.69-31.69-31.69Z"/>
+    <text class="cls-6" transform="translate(136.34 86.91)"><tspan class="cls-2" x="0" y="0">BORN IN THE DARK. </tspan><tspan class="cls-4" x="132.78" y="0">BUILT TO CREATE</tspan><tspan x="244.96" y="0"> </tspan></text>
+    <text class="cls-5" transform="translate(131.31 73.08) scale(.9 1)"><tspan x="0" y="0">S </tspan></text>
+    <polygon class="cls-2" points="234.15 42.06 230.5 49.84 230.14 50.61 224.82 61.96 219.52 73.24 211.72 73.24 217.01 61.97 222.33 50.61 226.24 42.29 229.69 34.92 230.12 34.92 234.15 42.06"/>
+    <polygon class="cls-2" points="251.75 73.24 243.71 73.24 237.34 61.95 245.37 61.94 251.75 73.24"/>
+    <text class="cls-5" transform="translate(169.32 73.24) scale(.9 1)"><tspan x="0" y="0">H</tspan></text>
+    <text class="cls-3" transform="translate(253.26 73.15) scale(.88 1)"><tspan x="0" y="0">D</tspan></text>
+    <text class="cls-3" transform="translate(291.52 73.08) scale(.88 1)"><tspan x="0" y="0">O</tspan></text>
+    <text class="cls-3" transform="translate(330.55 73.08) scale(.88 1)"><tspan x="0" y="0">W</tspan></text>
+  </g>
+</svg>

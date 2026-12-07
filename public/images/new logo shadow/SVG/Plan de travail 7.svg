@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="OBJECTS" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.51 121.88">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #26474e;
+      }
+
+      .cls-2 {
+        fill: #e5c700;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" width="144.51" height="121.88"/>
+  <path class="cls-2" d="M89.04,33.52H23.77l33.97,63.39h13.48l-27.6-51.5h45.41c10.92,0,19.81,8.89,19.81,19.81s-8.89,19.81-19.81,19.81h-2.6v-33.89h-11.89v45.78h14.49c17.48,0,31.69-14.22,31.69-31.69s-14.22-31.69-31.69-31.69Z"/>
+</svg>
