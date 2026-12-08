@@ -8,11 +8,7 @@ import { buildMetadata, staticAlternates } from "@/server/seo";
 import { siteUrl } from "@/lib/utils";
 import { Reveal } from "@/components/motion/Reveal";
 import { WorksPanorama } from "@/components/motion/WorksPanorama";
-import { LightText } from "@/components/story/LightText";
-import { Manifesto } from "@/components/motion/Manifesto";
-import { getStory } from "@/i18n/story";
 import { HeroScene } from "@/components/motion/HeroScene";
-import { GhostOpening, GhostFinale } from "@/components/ghost/Ghost";
 import { getGhost } from "@/i18n/ghost";
 import { GhostFilm } from "@/components/ghost/GhostFilm";
 import "@/components/ghost/ghost.css";
@@ -24,7 +20,7 @@ import { SmartImage } from "@/components/site/SmartImage";
 import { BrandMark } from "@/components/site/BrandLogo";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Arrow } from "@/components/site/Arrow";
-import { Ribbon } from "@/components/site/Ribbon";
+import { CtaBand } from "@/components/site/CtaBand";
 import { EditorialHeading } from "@/components/site/EditorialHeading";
 import { MethodZoom } from "@/components/site/MethodZoom";
 import { WorldRoomData } from "@/components/world/WorldShell";
@@ -48,9 +44,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const dict = getDictionary(lang);
-  const story = getStory(lang);
   const ghost = getGhost(lang);
-  const T = lang === "fr" ? { ch: "Chapitre", origin: "L'origine", philo: "La philosophie", universes: "Trois univers", works: "Sortis de l'ombre", craft: "Le savoir-faire", method: "La méthode", founder: "L'homme derrière l'ombre", manifesto: "Le manifeste", read: "Lire toute l'histoire" } : { ch: "Chapter", origin: "The origin", philo: "The philosophy", universes: "Three universes", works: "Out of the dark", craft: "The craft", method: "The method", founder: "The one behind the shadow", manifesto: "The manifesto", read: "Read the full story" };
+  const T = lang === "fr" ? { ch: "Chapitre", origin: "L'origine", philo: "La philosophie", universes: "Trois univers", works: "Sortis de l'ombre", craft: "Le savoir-faire", method: "La méthode", founder: "L'homme derrière l'ombre", manifesto: "Le manifeste", read: "Lire toute l'histoire", next: "La suite" } : { ch: "Chapter", origin: "The origin", philo: "The philosophy", universes: "Three universes", works: "Out of the dark", craft: "The craft", method: "The method", founder: "The one behind the shadow", manifesto: "The manifesto", read: "Read the full story", next: "What's next" };
   const [c, settings, services, featured, testimonials, allProjects] = await Promise.all([
     getContent(lang),
     getSettings(),
@@ -87,7 +82,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const featuredIds = new Set(featured.map((p) => p.id));
   const stackItems = [...featured, ...allProjects.filter((p) => !featuredIds.has(p.id))]
     .filter((p) => p.cover)
-    .slice(0, 8)
+    .slice(0, 5)
     .map((p) => ({
       id: p.id,
       href: localePath(lang, "projects", p.slug),
@@ -127,39 +122,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {/* ───────── GHOST 001 — l'expérience d'ouverture ───────── */}
       <GhostFilm copy={ghost.film} lang={lang} />
-      <GhostOpening copy={ghost} />
 
-      {/* ───────── Chapitre 01 · L'origine ───────── */}
-      <section data-chapter="05" data-chapter-title={T.origin} className="chapter-open relative overflow-hidden py-32 md:py-48">
-        <div aria-hidden className="pointer-events-none absolute -left-10 top-10 select-none font-brand text-[30vw] font-black uppercase leading-none text-white/[0.018]">01</div>
-        <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-          <p className="eyebrow">{T.ch} 05 — {T.origin}</p>
-          <LightText
-            text={lang === "fr"
-              ? "Tout a commencé dans l'ombre. Une passion pour la *création,* la *technologie* et l'*innovation.* Une conviction : chaque idée mérite d'être explorée, chaque vision mérite d'être concrétisée, et chaque problème peut devenir une occasion d'innover."
-              : "It all began in the dark. A passion for *creation,* *technology* and *innovation.* One conviction: every idea deserves to be explored, every vision deserves to be realised, and every problem can become a chance to innovate."}
-            className="mt-10 font-display text-[clamp(1.9rem,4.6vw,4.4rem)] font-medium leading-[1.12] tracking-[-0.025em] text-ice"
-          />
-          <div className="mt-20 grid gap-10 md:grid-cols-12">
-            <Reveal className="md:col-span-5">
-              <p className="font-brand text-5xl font-black uppercase text-ice md:text-6xl">Sh<span className="text-gold">a</span>dow</p>
-              <p className="mt-3 font-mono text-xs uppercase tracking-[0.3em] text-gold">{story.origin.nameMeaning}</p>
-            </Reveal>
-            <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-mist md:col-span-7">
-              {story.origin.nameBody.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-              <Link href={localePath(lang, "studio")} className="inline-flex items-center gap-2 pt-2 font-medium text-gold">
-                <span className="link-underline">{T.read}</span>
-                <Arrow />
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────── Chapitre 03 · Trois univers ───────── */}
-      <div data-chapter="06" data-chapter-title={T.universes}>
+      {/* ───────── Chapitre 01 · Trois univers ───────── */}
+      <div data-chapter="01" data-chapter-title={T.universes}>
       <HeroScene
         pillars={heroPillars}
         cards={heroCards}
@@ -172,10 +137,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       </div>
 
-      <Ribbon items={dict.home.ribbon} label={dict.home.eyebrow} />
-
       {stackItems.length >= 3 && (
-        <div data-chapter="07" data-chapter-title={T.works}>
+        <div data-chapter="02" data-chapter-title={T.works}>
         <WorksPanorama
           items={stackItems}
           labels={{ eyebrow: dict.home.worksLabel, heading: dict.home.worksTitle, cta: dict.common.viewAll, ctaHref: localePath(lang, "projects"), hint: dict.home.stackHint }}
@@ -183,8 +146,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       )}
 
-      {/* ───────── Chapitre 05 · Le savoir-faire ───────── */}
-      <section data-chapter="08" data-chapter-title={T.craft} className="chapter-open relative py-28 md:py-36">
+      {/* ───────── Chapitre 03 · Le savoir-faire ───────── */}
+      <section data-chapter="03" data-chapter-title={T.craft} className="chapter-open relative py-28 md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <EditorialHeading eyebrow={dict.home.expertiseLabel} title={dict.home.expertiseTitle} />
           <Reveal as="ul" stagger={0.08} className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -218,7 +181,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {/* ───────── Réalisations (repli si le panorama n'a pas assez de projets) ───────── */}
       {stackItems.length < 3 && (
-      <section data-chapter="07" data-chapter-title={T.works} className="relative py-20 md:py-28">
+      <section data-chapter="02" data-chapter-title={T.works} className="relative py-20 md:py-28">
         <div aria-hidden className="absolute inset-x-0 top-1/3 h-[40rem] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(47,111,120,0.18),transparent)]" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
           <SectionHeading
@@ -247,7 +210,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       )}
 
       {/* ───────── Déclaration + méthode en tirages photo ───────── */}
-      <div data-chapter="09" data-chapter-title={T.method}>
+      <div data-chapter="04" data-chapter-title={T.method}>
       <MethodZoom
         statement={dict.home.statement}
         label={dict.home.zoomLabel}
@@ -270,8 +233,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {/* ───────── Chapitre 07 · Fondateur ───────── */}
-      <section data-chapter="10" data-chapter-title={T.founder} className="chapter-open relative py-28 md:py-36">
+      {/* ───────── Chapitre 05 · Fondateur ───────── */}
+      <section data-chapter="05" data-chapter-title={T.founder} className="chapter-open relative py-28 md:py-36">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="glass relative grid overflow-hidden rounded-[2rem] md:grid-cols-12">
             <div className="relative min-h-[20rem] md:col-span-5">
@@ -289,10 +252,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <h2 className="mt-4 text-4xl font-semibold md:text-5xl">{settings.founderName}</h2>
               <p className="mt-2 font-mono text-sm text-gold">{settings.founderTitle}</p>
               <p className="mt-6 text-lg leading-relaxed text-mist">{c("founder.bio")}</p>
-              <a href={settings.founderPortfolio} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-8">
-                {dict.home.founderCta}
-                <Arrow direction="up-right" />
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <a href={settings.founderPortfolio} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  {dict.home.founderCta}
+                  <Arrow direction="up-right" />
+                </a>
+                <Link href={localePath(lang, "studio")} className="inline-flex items-center gap-2 font-medium text-gold">
+                  <span className="link-underline">{T.read}</span>
+                  <Arrow />
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -324,13 +293,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </section>
       )}
 
-      {/* ───────── Chapitre 08 · Le manifeste ───────── */}
-      <div data-chapter="11" data-chapter-title={T.manifesto}>
-        <Manifesto label={`${T.ch} 11 — ${story.manifesto.label}`} lines={story.manifesto.lines} we={story.manifesto.we} signature={story.manifesto.signature} />
+      {/* ───────── Chapitre 06 · La suite : appel à projet ───────── */}
+      <div data-chapter="06" data-chapter-title={T.next}>
+        <CtaBand title={dict.home.finalTitle} body={dict.home.finalBody} cta={dict.home.finalCta} href={localePath(lang, "contact")} />
       </div>
-
-      {/* ───────── Finale GHOST : fondu au noir, logo officiel, signature ───────── */}
-      <GhostFinale copy={ghost} chapter="12" ctaHref={localePath(lang, "contact")} secondaryHref={localePath(lang, "projects")} />
     </>
   );
 }
