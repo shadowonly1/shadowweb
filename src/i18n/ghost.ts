@@ -101,7 +101,7 @@ const fr: GhostCopy = {
     soundOff: "Couper le son",
     skip: "Passer",
     replay: "Revoir le film",
-    scroll: "Défiler pour découvrir Shadow",
+    scroll: "Défiler pour réveiller GHOST",
   },
   footer: {
     eyebrow: "GHOST 001 · The Shadow Protector",
@@ -185,7 +185,7 @@ const en: GhostCopy = {
     soundOff: "Mute",
     skip: "Skip",
     replay: "Watch the film again",
-    scroll: "Scroll to discover Shadow",
+    scroll: "Scroll to wake GHOST",
   },
   footer: {
     eyebrow: "GHOST 001 · The Shadow Protector",
