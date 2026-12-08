@@ -118,7 +118,8 @@ export function HeroScene({ pillars, cards, srTitle, eyebrow, location, cta, cta
         const d = wrap(i - current, n);
         const a = Math.abs(d);
         const intro = reduce ? 1 : easeOut((now - t0 - 150 - a * 170) / 1500);
-        const fade = Math.min(1, Math.max(0, 1 - (a - 1.4) / 0.9));
+        // Seule la carte active est pleinement visible ; les voisines restent un écho discret derrière
+        const fade = Math.min(1, Math.max(0, 1 - a * 0.72));
         const opacity = fade * intro;
         // Carte invisible : on la sort du rendu au lieu de recalculer son flou
         if (opacity < 0.004) {
@@ -325,7 +326,7 @@ export function HeroScene({ pillars, cards, srTitle, eyebrow, location, cta, cta
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[140] h-[48%] bg-gradient-to-t from-[#050707] via-[#050707]/85 to-transparent lg:hidden" />
 
       {/* ── Colonne éditoriale : SHADOW + pilier ── */}
-      <div className="absolute inset-x-5 bottom-6 z-[160] md:inset-x-10 lg:bottom-auto lg:right-auto lg:top-1/2 lg:w-[40%] lg:-translate-y-1/2">
+      <div className="absolute inset-x-5 bottom-6 z-[160] md:inset-x-10 lg:bottom-auto lg:right-auto lg:top-1/2 lg:w-[40%] lg:-translate-y-1/2 xl:left-28 xl:w-[36%]">
         <h1 className="pointer-events-none">
           <span className="sr-only">{srTitle}</span>
           <span aria-hidden className="hero-shadow block font-brand text-[clamp(1.4rem,3.2vw,3.4rem)] font-bold uppercase leading-none tracking-[0.04em]">
@@ -385,7 +386,7 @@ export function HeroScene({ pillars, cards, srTitle, eyebrow, location, cta, cta
 
       {/* ── Repères (HUD) ── */}
       <div className="pointer-events-none absolute inset-0 z-[160] font-mono text-[10px] uppercase tracking-[0.35em] text-mist/80">
-        <div className="absolute left-5 top-24 md:left-10 md:top-28" data-hero-fade>
+        <div className="absolute left-5 top-24 md:left-10 md:top-28 xl:left-28" data-hero-fade>
           <span className="flex items-center gap-3 text-gold">
             <span aria-hidden className="h-px w-8 bg-gold" />
             {eyebrow}
@@ -399,7 +400,7 @@ export function HeroScene({ pillars, cards, srTitle, eyebrow, location, cta, cta
           </span>
           <span className="mt-2 block">GMT+0</span>
         </div>
-        <div className="absolute bottom-8 right-10 hidden w-64 text-right lg:block">
+        <div className="absolute bottom-28 right-10 hidden w-64 text-right lg:block">
           <p className="flex items-baseline justify-end gap-3">
             <span className="font-display text-3xl font-light tracking-[-0.04em] text-ice tabular-nums">{pad(indexInPillar)}</span>
             <span>/ {pad(pillarCount)}</span>
