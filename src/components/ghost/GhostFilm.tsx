@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Lang } from "@/i18n/config";
 
 /**
  * Hero : le film « Shadow — The Origin » (v3, voix off) se lance seul, une seule fois,
  * dès que l'écran de chargement a disparu. Pas de boucle : à la fin, l'image du logo reste
  * et un bouton « Revoir le film » apparaît. Le footer peut relancer le film (événement `ghost:film-replay`).
+ *
+ * Langue : une version par langue (voix off FR ou EN, même image). Au changement de langue,
+ * la source est remplacée à la volée et le film reprend au même instant.
  *
  * Son : les navigateurs refusent souvent la lecture automatique avec le son. On tente avec le son,
  * sinon le film part en muet et le bouton « Activer le son » le rétablit d'un geste.
@@ -18,7 +22,13 @@ type State = "waiting" | "playing" | "ended";
 /** Secondes retirées à la fin : le film y fond au noir, on garde l'image du logo */
 const END_HOLD = 1.6;
 
-export function GhostFilm({ copy }: { copy: GhostFilmCopy }) {
+/** Fichier du film selon la langue et la taille d'écran */
+function filmSrc(lang: Lang, small: boolean) {
+  const base = lang === "fr" ? "/ghost/film-fr" : "/ghost/film";
+  return `${base}${small ? "-m" : ""}.mp4`;
+}
+
+export function GhostFilm({ copy, lang }: { copy: GhostFilmCopy; lang: Lang }) {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [state, setState] = useState<State>("waiting");
@@ -41,12 +51,31 @@ export function GhostFilm({ copy }: { copy: GhostFilmCopy }) {
     setState("playing");
   };
 
+  // Source selon la langue ; si on bascule FR ⇄ EN en cours de lecture, on reprend au même instant
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const src = filmSrc(lang, small);
+    if (v.getAttribute("src") === src) return;
+    const at = v.currentTime;
+    const wasPlaying = !v.paused && !v.ended;
+    v.setAttribute("src", src);
+    v.load();
+    if (at > 0) {
+      const resume = () => {
+        v.currentTime = v.duration ? Math.min(at, v.duration - END_HOLD) : at;
+        if (wasPlaying) v.play().catch(() => {});
+      };
+      v.addEventListener("loadedmetadata", resume, { once: true });
+      return () => v.removeEventListener("loadedmetadata", resume);
+    }
+  }, [lang]);
+
   useEffect(() => {
     const v = video.current;
     const sec = section.current;
     if (!v || !sec) return;
-    const small = window.matchMedia("(max-width: 767px)").matches;
-    v.src = small ? "/ghost/film-m.mp4" : "/ghost/film.mp4";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Lancement après l'écran de chargement (classe intro-lock retirée)

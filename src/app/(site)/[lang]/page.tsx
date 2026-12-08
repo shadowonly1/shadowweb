@@ -126,7 +126,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <JsonLd data={[orgLd, siteLd]} />
 
       {/* ───────── GHOST 001 — l'expérience d'ouverture ───────── */}
-      <GhostFilm copy={ghost.film} />
+      <GhostFilm copy={ghost.film} lang={lang} />
       <GhostOpening copy={ghost} />
 
       {/* ───────── Chapitre 01 · L'origine ───────── */}
