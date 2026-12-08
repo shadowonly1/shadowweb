@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { Arrow } from "@/components/site/Arrow";
 import type { GhostCopy } from "@/i18n/ghost";
@@ -246,40 +246,6 @@ export function GhostOpening({ copy }: { copy: GhostCopy }) {
         <p className="gh-lead gh-protector-body">{c.protector.body}</p>
       </Scene>
 
-      {/* 05 — Les collections */}
-      <section className="gh-collections" data-chapter="04" data-chapter-title={c.chapters.collections}>
-        <div className="gh-collections-inner">
-          <p className="gh-label">{c.collections.label}</p>
-          <h2 className="gh-h2 mt-6">{c.collections.title}</h2>
-          <p className="gh-lead mt-5 max-w-2xl">{c.collections.body}</p>
-          <div className="gh-cards">
-            {[c.collections.physical, c.collections.digital].map((col, i) => (
-              <article key={col.title} className="gh-card" style={{ "--i": i } as CSSProperties}>
-                <header className="flex items-center justify-between gap-4">
-                  <h3 className="font-display text-2xl font-semibold md:text-3xl">{col.title}</h3>
-                  <span className="gh-pill">{col.tag}</span>
-                </header>
-                <ul className="mt-8 space-y-4">
-                  {col.items.map((it, k) => (
-                    <li key={it} className="gh-card-item">
-                      <span className="font-mono text-xs text-mist">{String(k + 1).padStart(2, "0")}</span>
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <div className="gh-sheets">
-            {c.collections.sheets.map((sh) => (
-              <figure key={sh.src} className="gh-sheet">
-                <img src={sh.src} alt={sh.alt} width={1536} height={1024} loading="lazy" decoding="async" />
-                <figcaption>{sh.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
